@@ -12,7 +12,7 @@ import {
 export const Route = createFileRoute("/cookie-settings")({
   head: () => ({
     meta: [
-      { title: "Cookie Settings | Sam's Cuts Burnley" },
+      { title: "Cookie settings | Sam's Cuts Burnley" },
       {
         name: "description",
         content:
@@ -50,13 +50,9 @@ function CookieSettingsPage() {
         <div className="mx-auto max-w-4xl">
           <div className="mb-6 flex items-center gap-4">
             <span className="h-px w-12 bg-gold" />
-            <span className="text-[10px] uppercase tracking-[0.4em] text-gold">
-              Privacy Control
-            </span>
+            <span className="text-sm text-gold">Privacy Control</span>
           </div>
-          <h1 className="font-display text-5xl leading-tight md:text-7xl">
-            Cookie <span className="gradient-gold-text italic">Settings</span>
-          </h1>
+          <h1 className="font-display text-5xl leading-tight md:text-7xl">Cookie Settings</h1>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground">
             You can accept or reject analytics cookies at any time. Rejecting analytics does not
             stop essential site features from working.
@@ -72,7 +68,7 @@ function CookieSettingsPage() {
                     cannot be switched off through this panel.
                   </p>
                 </div>
-                <span className="inline-flex w-fit items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-4 py-2 text-[10px] uppercase tracking-[0.22em] text-gold">
+                <span className="inline-flex w-fit items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-4 py-2 text-sm text-gold">
                   <Check size={14} />
                   Always On
                 </span>
@@ -87,7 +83,7 @@ function CookieSettingsPage() {
                     Used only if you accept. These allow Google Analytics and the embedded Google
                     Map to load so we can understand site visits and show the shop location.
                   </p>
-                  <p className="mt-3 text-xs uppercase tracking-[0.22em] text-gold">
+                  <p className="mt-3 text-xs text-gold">
                     Current choice: {choice === "accepted" ? "Accepted" : "Rejected or not set"}
                   </p>
                 </div>
@@ -95,18 +91,18 @@ function CookieSettingsPage() {
                   <button
                     type="button"
                     onClick={() => saveChoice("rejected")}
-                    className="inline-flex items-center justify-center gap-2 rounded-full border border-foreground/20 bg-foreground px-5 py-3 text-[11px] font-medium uppercase tracking-[0.18em] text-background shadow-soft transition-colors hover:bg-foreground/88"
+                    className="inline-flex items-center justify-center gap-2 rounded-full border border-foreground/20 bg-foreground px-5 py-3 text-sm font-medium text-background shadow-soft transition-colors hover:bg-foreground/88"
                   >
                     <X size={14} />
-                    Reject Analytics
+                    Reject analytics
                   </button>
                   <button
                     type="button"
                     onClick={() => saveChoice("accepted")}
-                    className="inline-flex items-center justify-center gap-2 rounded-full bg-gold px-5 py-3 text-[11px] font-medium uppercase tracking-[0.18em] text-background shadow-gold transition-colors hover:bg-gold-bright"
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-gold px-5 py-3 text-sm font-medium text-background shadow-gold transition-colors hover:bg-gold-bright"
                   >
                     <Check size={14} />
-                    Accept Analytics
+                    Accept analytics
                   </button>
                 </div>
               </div>
@@ -115,10 +111,10 @@ function CookieSettingsPage() {
 
           <div className="mt-8 flex flex-wrap gap-4 text-sm">
             <Link to="/cookie-policy" className="text-gold underline-offset-4 hover:underline">
-              Read the Cookie Policy
+              Read the Cookie policy
             </Link>
             <Link to="/privacy-policy" className="text-gold underline-offset-4 hover:underline">
-              Read the Privacy Policy
+              Read the Privacy policy
             </Link>
           </div>
         </div>

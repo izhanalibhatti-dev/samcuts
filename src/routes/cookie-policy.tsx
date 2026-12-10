@@ -5,11 +5,11 @@ import { Layout } from "@/components/Layout";
 export const Route = createFileRoute("/cookie-policy")({
   head: () => ({
     meta: [
-      { title: "Cookie Policy | Sam's Cuts Burnley" },
+      { title: "Cookie policy | Sam's Cuts Burnley" },
       {
         name: "description",
         content:
-          "Cookie Policy for Sam's Cuts Burnley, explaining essential cookies, analytics cookies, Google Analytics, Google Maps, and how to manage consent.",
+          "Cookie policy for Sam's Cuts Burnley, explaining essential cookies, analytics cookies, Google Analytics, Google Maps, and how to manage consent.",
       },
     ],
   }),
@@ -19,7 +19,7 @@ export const Route = createFileRoute("/cookie-policy")({
 function CookiePolicyPage() {
   return (
     <Layout>
-      <PolicyPage eyebrow="Cookie Policy" title="Cookie Policy">
+      <PolicyPage eyebrow="Cookie policy" title="Cookie policy">
         <p>Last updated: 29 August 2026</p>
 
         <h2>Summary</h2>
@@ -59,7 +59,7 @@ function CookiePolicyPage() {
         <h2>Changing Your Choice</h2>
         <p>
           You can accept, reject, or withdraw analytics consent at any time from the{" "}
-          <Link to="/cookie-settings">Cookie Settings</Link> page.
+          <Link to="/cookie-settings">Cookie settings</Link> page.
         </p>
       </PolicyPage>
     </Layout>
@@ -80,10 +80,10 @@ function PolicyPage({
       <div className="mx-auto max-w-4xl">
         <div className="mb-6 flex items-center gap-4">
           <span className="h-px w-12 bg-gold" />
-          <span className="text-[10px] uppercase tracking-[0.4em] text-gold">{eyebrow}</span>
+          <span className="text-sm text-gold">{eyebrow}</span>
         </div>
         <h1 className="font-display text-5xl leading-tight md:text-7xl">
-          {title.replace(" Policy", "")} <span className="gradient-gold-text italic">Policy</span>
+          {title.replace(" Policy", "")} Policy
         </h1>
         <div className="policy-content premium-panel mt-10 p-7 md:p-10">{children}</div>
       </div>

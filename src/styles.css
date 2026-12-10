@@ -65,8 +65,8 @@
   --color-charcoal: var(--charcoal);
   --font-display: "Playfair Display", Georgia, serif;
   --font-sans: "Inter", system-ui, sans-serif;
-  --shadow-gold: 0 10px 40px -10px color-mix(in oklab, var(--gold) 35%, transparent);
-  --shadow-soft: 0 24px 60px -24px color-mix(in oklab, var(--charcoal) 22%, transparent);
+  --shadow-gold: 0 6px 18px -8px color-mix(in oklab, var(--gold) 45%, transparent);
+  --shadow-soft: 0 10px 24px -14px color-mix(in oklab, var(--charcoal) 28%, transparent);
   --gradient-gold: linear-gradient(135deg, oklch(0.78 0.12 80), oklch(0.68 0.14 70));
   --gradient-dark: linear-gradient(180deg, oklch(0.12 0.005 60) 0%, oklch(0.08 0.005 60) 100%);
 }
@@ -282,17 +282,11 @@
     inset: 0;
     z-index: 1;
     pointer-events: none;
-    background:
-      linear-gradient(
-        180deg,
-        color-mix(in oklab, var(--background) 14%, transparent),
-        transparent 30%
-      ),
-      linear-gradient(
-        0deg,
-        color-mix(in oklab, var(--background) 68%, transparent),
-        transparent 44%
-      );
+    background: linear-gradient(
+      0deg,
+      color-mix(in oklab, var(--background) 30%, transparent),
+      transparent 30%
+    );
   }
   .photo-depth img {
     transform: scale(1.001);
@@ -329,19 +323,6 @@
     );
     background-size: 120px 1px;
     opacity: 0.3;
-  }
-  .editorial-quote {
-    position: relative;
-    padding-left: 1.5rem;
-  }
-  .editorial-quote::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0.2rem;
-    bottom: 0.2rem;
-    width: 2px;
-    background: linear-gradient(180deg, var(--gold), transparent);
   }
   .barber-stripe {
     background: repeating-linear-gradient(
@@ -516,81 +497,166 @@
   }
 }
 
-@supports (content-visibility: auto) {
-  main > section,
-  footer {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 720px;
-  }
-
-  main > section:first-child {
-    content-visibility: visible;
-  }
-}
-
-/* Motion: short, CSS-only tweens so the site feels responsive without lag. */
+/* ------------------------------------------------------------------ */
+/* Motion. Everything here moves only transform and opacity, which the */
+/* browser hands to the GPU, so it stays smooth on phones.             */
+/* ------------------------------------------------------------------ */
 :root {
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-snap: cubic-bezier(0.7, 0, 0.2, 1);
 }
 
 @layer base {
   a,
   button {
     -webkit-tap-highlight-color: transparent;
-    transition-property:
-      color, background-color, border-color, box-shadow, opacity, transform, translate, scale;
-    transition-duration: 160ms;
-    transition-timing-function: var(--ease-out);
-  }
-  /* Press feedback: buttons and tiles sink slightly when tapped or clicked. */
-  a:active:not([aria-disabled="true"]),
-  button:active:not(:disabled) {
-    transform: scale(0.97);
-    transition-duration: 90ms;
   }
 }
 
-/* Quick fade-and-rise when a page opens or you navigate to another page. */
+/* Short fade when changing page. */
 main {
-  animation: page-in 220ms var(--ease-out) both;
+  animation: page-in 240ms ease-out both;
 }
 @keyframes page-in {
   from {
     opacity: 0;
-    transform: translateY(6px);
   }
 }
 
-/* Mobile menu slides in instead of popping. */
+/* Mobile menu drops in. */
 .menu-in {
-  animation: menu-in 180ms var(--ease-out) both;
+  animation: menu-in 200ms var(--ease-out) both;
 }
 @keyframes menu-in {
   from {
     opacity: 0;
-    transform: translateY(-6px);
+    transform: translateY(-8px);
   }
 }
 
-/* Cards and photos ease in as they scroll into view. Runs on the browser's
-   scroll timeline (no JavaScript); browsers without support just show them. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    main .premium-panel,
-    main .pole-badge,
-    main .photo-depth,
-    main .footer-panel {
-      animation: reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 40%;
-    }
+/* Headline swipe: a gold bar wipes across each line and leaves the words.
+   Only the bar's scale and the text's opacity change. */
+.swipe {
+  position: relative;
+  display: inline-block;
+}
+.swipe > .swipe-text {
+  display: inline-block;
+}
+.motion-ok .swipe > .swipe-text {
+  opacity: 0;
+  animation: swipe-text 1ms linear forwards;
+  animation-delay: calc(var(--d, 0ms) + 430ms);
+}
+.motion-ok .swipe::after {
+  content: "";
+  position: absolute;
+  inset: 0.1em -0.04em 0.04em;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: swipe-bar 860ms var(--ease-snap) forwards;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes swipe-text {
+  to {
+    opacity: 1;
   }
 }
-@keyframes reveal {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
+@keyframes swipe-bar {
+  0% {
+    transform: scaleX(0);
+    transform-origin: left;
   }
+  50% {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  50.01% {
+    transform: scaleX(1);
+    transform-origin: right;
+  }
+  100% {
+    transform: scaleX(0);
+    transform-origin: right;
+  }
+}
+
+/* Scroll reveal: fades up once, the first time it comes into view
+   (see useReveal). "motion-ok" is only set when the visitor allows motion,
+   so without it, or without JavaScript, everything is simply visible. */
+.motion-ok [data-reveal] {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 650ms var(--ease-out),
+    transform 750ms var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+.motion-ok [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Photos settle from a slight zoom as they are revealed. */
+.motion-ok [data-reveal] .reveal-zoom,
+.motion-ok [data-reveal].reveal-zoom-self img {
+  transform: scale(1.08);
+  transition: transform 1100ms var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+.motion-ok [data-reveal].is-in .reveal-zoom,
+.motion-ok [data-reveal].is-in.reveal-zoom-self img {
+  transform: none;
+}
+
+/* Price board: dark board, cream names, gold prices, rows that slide in
+   one after another when the board is revealed. */
+.price-board {
+  background: var(--charcoal);
+  color: oklch(0.95 0.012 85);
+}
+.dark .price-board {
+  background: oklch(0.16 0.006 60);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--gold) 22%, transparent);
+}
+.price-board .price {
+  color: var(--gold-bright);
+}
+.motion-ok [data-reveal] .board-row {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 500ms var(--ease-out),
+    transform 600ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 70ms + 200ms);
+}
+.motion-ok [data-reveal].is-in .board-row {
+  opacity: 1;
+  transform: none;
+}
+
+/* Button hover: arrow nudges, a light lift. */
+.lift {
+  transition:
+    transform 200ms var(--ease-out),
+    background-color 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease;
+}
+@media (hover: hover) {
+  .lift:hover {
+    transform: translateY(-2px);
+  }
+  .lift:hover .nudge {
+    transform: translateX(3px);
+  }
+}
+.lift:active {
+  transform: translateY(0) scale(0.98);
+}
+.nudge {
+  transition: transform 200ms var(--ease-out);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -602,18 +668,4 @@ main {
     scroll-behavior: auto !important;
     transition-duration: 0.001ms !important;
   }
-}
-
-@keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-.animate-fade-up {
-  animation: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
 }

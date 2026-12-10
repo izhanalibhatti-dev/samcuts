@@ -20,16 +20,16 @@ export function ConsentRequiredPanel() {
           <button
             type="button"
             onClick={() => setCookieConsent("accepted")}
-            className="inline-flex items-center gap-2 rounded-full bg-gold px-5 py-3 text-[10px] font-medium uppercase tracking-[0.22em] text-background shadow-gold transition-colors hover:bg-gold-bright"
+            className="inline-flex items-center gap-2 rounded-full bg-gold px-5 py-3 text-sm font-medium text-background shadow-gold transition-colors hover:bg-gold-bright"
           >
             <ShieldCheck size={14} />
-            Accept Analytics
+            Accept analytics
           </button>
           <Link
             to="/cookie-settings"
-            className="inline-flex items-center rounded-full border border-gold/80 bg-background px-5 py-3 text-[10px] uppercase tracking-[0.22em] text-gold transition-colors hover:bg-gold hover:text-background"
+            className="inline-flex items-center rounded-full border border-gold/80 bg-background px-5 py-3 text-sm text-gold transition-colors hover:bg-gold hover:text-background"
           >
-            Cookie Settings
+            Cookie settings
           </Link>
         </div>
       </div>

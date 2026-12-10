@@ -1,24 +1,17 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { Layout } from "@/components/Layout";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ConsentRequiredPanel } from "@/components/ConsentRequiredPanel";
+import { PriceBoard } from "@/components/PriceBoard";
+import { HoursTable } from "@/components/HoursTable";
 import { COOKIE_CONSENT_EVENT, getCookieConsent } from "@/lib/cookieConsent";
-import {
-  ArrowRight,
-  Phone,
-  Scissors,
-  Sparkles,
-  Award,
-  MapPin,
-  Star,
-  MessageSquareText,
-  ExternalLink,
-} from "lucide-react";
-import hairImage8721 from "../../Hair Images/IMG_8721.jpg";
-import hairImage8722 from "../../Hair Images/IMG_8722.jpg";
-import hairImage8724 from "../../Hair Images/IMG_8724.jpg";
-import hairImage8725 from "../../Hair Images/IMG_8725.jpg";
+import { ArrowRight, Phone, MapPin, Star } from "lucide-react";
+import hairImage8721 from "../../Hair Images/IMG_8721.webp";
+import hairImage8722 from "../../Hair Images/IMG_8722.webp";
+import hairImage8723 from "../../Hair Images/IMG_8723.webp";
+import hairImage8724 from "../../Hair Images/IMG_8724.webp";
+import hairImage8725 from "../../Hair Images/IMG_8725.webp";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -88,668 +81,266 @@ export const Route = createFileRoute("/")({
   component: HomePage,
 });
 
-const servicePreview = [
-  {
-    t: "Normal Fades",
-    d: "Clean everyday fades from £9, finished sharp and tidy.",
-    icon: Scissors,
-    accent: "From £9",
-    number: "01",
-  },
-  {
-    t: "Skin Fades",
-    d: "Close skin fades from £10, with a shave or beard add-on for £5 extra.",
-    icon: Sparkles,
-    accent: "From £10",
-    number: "02",
-  },
-  {
-    t: "Beard & Shave",
-    d: "Beard shaping and shave services from £10 for a clean finish.",
-    icon: Award,
-    accent: "From £10",
-    number: "03",
-  },
-  {
-    t: "Facial, Colour & Threading",
-    d: "Facials from £20, colouring from £15 and threading from £5.",
-    icon: Sparkles,
-    accent: "From £5",
-    number: "04",
-  },
-] as const;
-
-const googleMapsUrl =
-  "https://www.google.com/maps/search/?api=1&query=Sam%27s%20Cuts%2C%20286%20Colne%20Rd%2C%20Burnley%20BB10%201DZ";
+const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
 const googleMapEmbedUrl =
   "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2356.127547685189!2d-2.2367981233591347!3d53.80501407242583!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x487b91cdb1ee6387%3A0x702784a60de6bc67!2sSam%27s%20Cuts!5e0!3m2!1sen!2suk!4v1778667628398!5m2!1sen!2suk";
 
+const reviewLink =
+  "https://search.google.com/local/writereview?placeid=ChIJh2Pusc2Re0gRZ7zmDaaEJ3A";
+const directionsUrl =
+  "https://www.google.com/maps/dir/?api=1&destination=Sam%27s%20Cuts%2C%20286%20Colne%20Rd%2C%20Burnley%20BB10%201DZ";
+
 const googleReviews = [
   {
     name: "Izhan Bhatti",
-    initial: "I",
     text: "Overall, a great place for a quality haircut at a good price.",
   },
   {
     name: "M. Ahmed",
-    initial: "M",
     text: "Nice haircut, blended fade and perfect amount of hair cut off.",
   },
   {
     name: "J. Khan",
-    initial: "J",
     text: "An expert barber in town who works with precision and attention to detail.",
   },
 ] as const;
 
-const homeImages = {
-  hero: {
-    src: hairImage8724,
-    alt: "Fresh haircut finished at Sam's Cuts barber shop in Burnley",
-  },
-  about: {
-    src: hairImage8725,
-    alt: "Detailed haircut and fade work by Sam's Cuts Burnley",
-  },
-  detailOne: {
-    src: hairImage8721,
-    alt: "Clean fade haircut from Sam's Cuts barber in Burnley",
-  },
-  detailTwo: {
-    src: hairImage8722,
-    alt: "Finished men's haircut by Sam's Cuts Burnley",
-  },
-} as const;
-
 function HomePage() {
+  const [featured, ...otherReviews] = googleReviews;
+
   return (
     <Layout>
       {/* HERO */}
-      <section className="relative overflow-hidden border-b border-border bg-background grain">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_18%,color-mix(in_oklab,var(--gold)_11%,transparent),transparent_30%),radial-gradient(circle_at_82%_10%,color-mix(in_oklab,var(--charcoal)_18%,transparent),transparent_34%)]" />
-        <div className="relative mx-auto grid min-h-[calc(100vh-5rem)] max-w-7xl items-center gap-12 px-6 py-20 lg:grid-cols-[0.92fr_1.08fr] lg:px-10 lg:py-24">
-          <div className="max-w-3xl">
-            <div className="mb-6 flex items-center gap-4">
-              <span className="h-px w-16 bg-gradient-to-r from-gold to-transparent" />
-              <span className="text-[10px] uppercase tracking-[0.42em] text-gold">
-                Established 2024 · Burnley
-              </span>
-            </div>
+      <section className="mx-auto grid max-w-7xl items-center gap-12 px-6 pb-20 pt-12 md:pt-16 lg:min-h-[calc(100svh-5rem)] lg:grid-cols-[0.95fr_1.05fr] lg:gap-16 lg:px-10 lg:py-16">
+        <div>
+          <h1 className="font-display text-6xl leading-[0.98] md:text-7xl lg:text-[4.9rem]">
+            <span className="swipe" style={delay(100)}>
+              <span className="swipe-text">Sharp fades,</span>
+            </span>
+            <br />
+            <span className="swipe" style={delay(260)}>
+              <span className="swipe-text">clean beards,</span>
+            </span>
+            <br />
+            <span className="swipe" style={delay(420)}>
+              <span className="swipe-text">on Colne Road.</span>
+            </span>
+          </h1>
 
-            <h1 className="text-balance font-display text-6xl leading-[0.92] md:text-7xl lg:text-[5.6rem]">
-              Premium cuts,
-              <br />
-              proper service,
-              <br />
-              <span className="gradient-gold-text italic">right in Burnley.</span>
-            </h1>
+          <p
+            data-reveal
+            style={delay(650)}
+            className="mt-7 max-w-md text-lg leading-relaxed text-muted-foreground"
+          >
+            A barber in Burnley. Walk in Tuesday to Saturday, or ring ahead to book a time.
+          </p>
 
-            <p className="mt-7 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">
-              Sharp fades, clean beard work, and a calm shop experience with proper attention to the
-              final finish.
-            </p>
-
-            <div className="mt-8 flex flex-wrap gap-4">
-              <a
-                href="tel:+447413536353"
-                className="transition group inline-flex items-center gap-3 rounded-full bg-gold px-8 py-4 text-xs font-medium uppercase tracking-[0.25em] text-background shadow-gold hover:bg-gold-bright duration-200 hover:scale-[1.04] active:scale-[0.97]"
-              >
-                Call To Book
-                <Phone size={16} />
-              </a>
-              <div className="transition-transform duration-200 hover:scale-[1.04] active:scale-[0.97]">
-                <a
-                  href="#location"
-                  className="inline-flex items-center gap-3 rounded-full border border-gold/80 bg-background/55 px-8 py-4 text-xs uppercase tracking-[0.25em] text-gold transition-colors hover:bg-gold hover:text-background"
-                >
-                  Walk In Today
-                  <ArrowRight size={14} />
-                </a>
-              </div>
-            </div>
-
-            <div className="mt-10 grid max-w-2xl grid-cols-3 divide-x divide-border border-y border-border/80 bg-background/55 backdrop-blur">
-              {[
-                { k: "Tue - Fri", v: "9-6" },
-                { k: "Saturday", v: "9-5" },
-                { k: "Phone", v: "07413 536353" },
-              ].map((item) => (
-                <div key={item.k} className="px-4 py-4">
-                  <div className="text-[9px] uppercase tracking-[0.28em] text-muted-foreground">
-                    {item.k}
-                  </div>
-                  <div className="mt-2 font-display text-xl leading-none text-foreground md:text-2xl">
-                    {item.v}
-                  </div>
-                </div>
-              ))}
-            </div>
+          <div
+            data-reveal
+            style={delay(750)}
+            className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4"
+          >
+            <a
+              href="tel:+447413536353"
+              className="lift inline-flex min-h-12 items-center gap-3 rounded-full bg-gold px-7 text-[15px] font-medium text-background shadow-gold hover:bg-gold-bright"
+            >
+              <Phone size={17} />
+              Call 07413 536353
+            </a>
+            <a
+              href={directionsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[15px] font-medium underline decoration-gold decoration-2 underline-offset-[6px] hover:text-gold"
+            >
+              Get directions
+            </a>
           </div>
+        </div>
 
-          <div className="relative">
-            <figure className="photo-depth relative min-h-[520px] overflow-hidden border border-gold/20 bg-card shadow-soft lg:min-h-[680px]">
-              <img
-                src={homeImages.hero.src}
-                alt={homeImages.hero.alt}
-                className="absolute inset-0 h-full w-full object-cover"
-                fetchPriority="high"
-              />
-              <div className="absolute left-5 top-5 z-10 border border-gold/25 bg-background/90 px-5 py-4 md:left-8 md:top-8">
-                <div className="text-[10px] uppercase tracking-[0.34em] text-gold">House Style</div>
-                <p className="mt-3 font-display text-2xl leading-[1.08] text-foreground md:text-3xl">
-                  Clean lines.
-                  <br />
-                  Calm service.
-                  <br />
-                  No rushed finish.
-                </p>
+        <figure data-reveal style={delay(250)}>
+          <div className="photo-depth relative aspect-[4/5] overflow-hidden border border-gold/20 bg-card shadow-soft lg:aspect-auto lg:h-[min(640px,calc(100svh-10rem))]">
+            <img
+              src={hairImage8724}
+              alt="Taper fade and beard shape-up at Sam's Cuts, Burnley"
+              className="reveal-zoom absolute inset-0 h-full w-full object-cover"
+              fetchPriority="high"
+            />
+          </div>
+          <figcaption className="mt-3 text-sm text-muted-foreground">
+            Taper fade with a beard shape-up, cut in the shop.
+          </figcaption>
+        </figure>
+      </section>
+
+      {/* PRICES */}
+      <section id="prices" className="px-6 py-20 lg:px-10 lg:py-28">
+        <div className="mx-auto max-w-6xl">
+          <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+            <SectionHeading title="Prices" />
+            <p data-reveal className="max-w-sm text-muted-foreground">
+              Pay in the shop. Booking a set time by phone is £5 extra.
+            </p>
+          </div>
+          <PriceBoard className="mt-10" />
+          <Link
+            to="/services"
+            className="mt-6 inline-block text-[15px] font-medium underline decoration-gold decoration-2 underline-offset-[6px] hover:text-gold"
+          >
+            What each service includes
+          </Link>
+        </div>
+      </section>
+
+      {/* RECENT CUTS: one large, three small, and a way into the gallery */}
+      <section className="px-6 pb-20 lg:px-10 lg:pb-28">
+        <div className="mx-auto max-w-7xl">
+          <SectionHeading title="Recent cuts" />
+          <div className="mt-10 grid grid-cols-2 items-start gap-4 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)] md:grid-rows-[auto_auto] md:items-stretch lg:gap-5">
+            <figure data-reveal className="col-span-2 flex flex-col md:col-span-1 md:row-span-2">
+              <div className="photo-depth relative aspect-[4/5] overflow-hidden bg-card md:aspect-auto md:min-h-0 md:flex-1">
+                <img
+                  src={hairImage8723}
+                  alt="Low taper fade with a full beard, side view"
+                  loading="lazy"
+                  className="reveal-zoom absolute inset-0 h-full w-full object-cover"
+                />
               </div>
-              <figcaption className="absolute bottom-5 left-5 right-5 z-10 border border-border/80 bg-background/88 px-5 py-4 md:bottom-8 md:left-8 md:right-8">
-                <div className="flex flex-wrap gap-3 text-[10px] uppercase tracking-[0.28em] text-gold">
-                  <span>Walk-ins welcome</span>
-                  <span className="text-muted-foreground">/</span>
-                  <span>Phone pre-bookings +£5</span>
-                  <span className="text-muted-foreground">/</span>
-                  <span>Burnley</span>
-                </div>
+              <figcaption className="mt-2 text-sm text-muted-foreground">
+                Taper with a full beard
               </figcaption>
             </figure>
-          </div>
-        </div>
-      </section>
-
-      <section className="statement-band px-6 lg:px-10">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-8 gap-y-3 py-5 text-[11px] uppercase tracking-[0.42em] text-gold">
-          {[
-            "No rushed cuts",
-            "Clean fades",
-            "Proper beard work",
-            "Burnley based",
-            "Walk-ins welcome",
-            "Phone pre-bookings +£5",
-          ].map((item) => (
-            <span key={item} className="inline-flex items-center gap-3">
-              <span className="h-1.5 w-1.5 rounded-full bg-gold/70" />
-              {item}
-            </span>
-          ))}
-        </div>
-      </section>
-
-      <section className="px-6 lg:px-10 py-10">
-        <div className="mx-auto max-w-7xl grid gap-4 lg:grid-cols-[0.9fr_1.4fr_0.7fr]">
-          <div className="pole-badge pl-9 pr-6 py-6">
-            <div className="text-[10px] uppercase tracking-[0.36em] text-gold">Signature</div>
-            <p className="mt-4 font-display text-3xl leading-[1.08] text-foreground">
-              The chair,
-              <br />
-              the craft,
-              <br />
-              the finish.
-            </p>
-          </div>
-          <div className="premium-panel px-8 py-6">
-            <div className="text-[10px] uppercase tracking-[0.36em] text-gold">
-              What Makes It Different
-            </div>
-            <p className="mt-4 text-base md:text-lg leading-relaxed text-muted-foreground max-w-3xl">
-              This is a local barbershop with a point of view. Less conveyor-belt energy, more
-              intention in the mirror, on the neckline, and in the way the whole appointment feels.
-            </p>
-          </div>
-          <div className="premium-panel px-8 py-6">
-            <div className="text-[10px] uppercase tracking-[0.36em] text-gold">Mood</div>
-            <div className="mt-4 flex flex-wrap gap-2 text-[10px] uppercase tracking-[0.28em] text-foreground">
-              <span className="rounded-full bg-background/60 px-3 py-2 border border-border">
-                Quiet confidence
-              </span>
-              <span className="rounded-full bg-background/60 px-3 py-2 border border-border">
-                Sharp detail
-              </span>
-              <span className="rounded-full bg-background/60 px-3 py-2 border border-border">
-                No fuss
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ABOUT */}
-      <section className="section-orbit py-28 px-6 lg:px-10">
-        <div className="max-w-7xl mx-auto grid lg:grid-cols-[1.1fr_0.9fr] gap-16 items-center">
-          <div className="relative">
-            <HomeImageFrame
-              src={homeImages.about.src}
-              alt={homeImages.about.alt}
-              label="Fresh Work"
-              className="h-[520px] w-full"
-            />
-            <div className="absolute -bottom-6 -right-6 hidden md:block premium-panel px-6 py-6 max-w-[220px]">
-              <div className="font-display text-3xl text-gold">Est. 2024</div>
-              <div className="text-xs text-muted-foreground mt-1 uppercase tracking-[0.2em]">
-                Trusted in Burnley
-              </div>
-            </div>
-          </div>
-
-          <div>
-            <SectionHeading
-              eyebrow="About"
-              title={
-                <>
-                  Your Local <span className="gradient-gold-text italic">Barber</span> in Burnley
-                </>
-              }
-            ></SectionHeading>
-            <div className="space-y-5 text-muted-foreground leading-relaxed mt-6">
-              <p>
-                At Sam's Cuts, we're known for delivering high-quality men's haircuts in Burnley
-                with precision and consistency. Whether it's a sharp skin fade or a clean trim,
-                every cut is done with attention to detail.
-              </p>
-              <p>
-                We've built a strong reputation as a trusted barber in Burnley by focusing on
-                quality, professionalism, and making sure every client leaves looking their best.
-              </p>
-            </div>
-            <div className="premium-panel mt-8 px-7 py-7">
-              <p className="editorial-quote font-display text-2xl leading-[1.2] text-foreground">
-                A sharper kind of local barbershop. Traditional standards, modern finish, no lazy
-                details.
-              </p>
-              <div className="mt-6 flex flex-wrap gap-3 text-[10px] uppercase tracking-[0.3em] text-gold">
-                <span className="rounded-full border border-gold/25 bg-gold/6 px-4 py-2">
-                  Detail First
-                </span>
-                <span className="rounded-full border border-gold/25 bg-gold/6 px-4 py-2">
-                  Consistent Service
-                </span>
-                <span className="rounded-full border border-gold/25 bg-gold/6 px-4 py-2">
-                  No Fuss
-                </span>
-              </div>
-            </div>
-            <div className="mt-6 grid gap-4 md:grid-cols-2">
-              <div className="pole-badge pl-9 pr-6 py-6">
-                <div className="text-[10px] uppercase tracking-[0.34em] text-gold">
-                  Local Rhythm
-                </div>
-                <p className="mt-4 font-display text-2xl leading-[1.1] text-foreground">
-                  Burnley pace.
-                  <br />
-                  Strong standards.
-                </p>
-              </div>
-              <div className="premium-panel px-6 py-6">
-                <div className="text-[10px] uppercase tracking-[0.34em] text-gold">Approach</div>
-                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-                  Every cut is handled like the final mirror check matters. Because it does.
-                </p>
-              </div>
-            </div>
-            <Link
-              to="/about"
-              className="inline-flex items-center gap-2 mt-8 text-gold text-xs uppercase tracking-[0.25em] hover:gap-4 transition-all"
-            >
-              Our Story <ArrowRight size={14} />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* SERVICES preview */}
-      <section className="section-orbit py-28 px-6 lg:px-10 bg-charcoal/30 grain relative">
-        <div className="max-w-7xl mx-auto">
-          <div>
-            <SectionHeading
-              eyebrow="Craft"
-              title={
-                <>
-                  Barber Services in <span className="gradient-gold-text italic">Burnley</span>
-                </>
-              }
-              align="center"
-            >
-              From skin fades and normal fades to beard work, shaves, colouring, threading and
-              facials. Every service is finished with the same standard of care.
-            </SectionHeading>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mt-16">
-            {servicePreview.map((s, index) => (
-              <div
-                key={s.t}
-                className={`transition-transform duration-300 hover:-translate-y-2 group premium-panel relative p-8 hover:border-gold transition-colors ${
-                  index === 0 || index === 3 ? "lg:col-span-2" : ""
-                }`}
+            {[
+              {
+                src: hairImage8721,
+                alt: "Skin fade with a textured crop, side view",
+                label: "Skin fade, textured crop",
+              },
+              {
+                src: hairImage8725,
+                alt: "Back of the head with a V-shaped neckline design",
+                label: "V neckline design",
+              },
+              {
+                src: hairImage8722,
+                alt: "Low fade with longer hair on top, side view",
+                label: "Low fade, longer top",
+              },
+            ].map((cut, i) => (
+              <figure
+                key={cut.label}
+                data-reveal
+                style={delay((i + 1) * 90)}
+                className="self-start"
               >
-                <div className="barber-stripe absolute inset-y-0 right-0 w-3 opacity-80" />
-                <div className="mb-4 font-display text-4xl text-gold/25">{s.number}</div>
-                <div className="mb-5 text-[10px] uppercase tracking-[0.34em] text-gold">
-                  {s.accent}
+                <div className="photo-depth relative aspect-square overflow-hidden bg-card">
+                  <img
+                    src={cut.src}
+                    alt={cut.alt}
+                    loading="lazy"
+                    className="reveal-zoom absolute inset-0 h-full w-full object-cover"
+                  />
                 </div>
-                <s.icon className="text-gold mb-6" size={28} strokeWidth={1.2} />
-                <h3 className="font-display text-2xl mb-3">{s.t}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{s.d}</p>
-                <div className="absolute top-0 left-0 h-px w-0 bg-gold group-hover:w-full transition-all duration-500" />
-              </div>
+                <figcaption className="mt-2 text-sm text-muted-foreground">{cut.label}</figcaption>
+              </figure>
             ))}
-          </div>
-
-          <div className="text-center mt-14">
             <Link
-              to="/services"
-              className="inline-flex items-center gap-3 px-8 py-4 border border-gold text-gold text-xs uppercase tracking-[0.25em] hover:bg-gold hover:text-background transition-colors"
+              to="/gallery"
+              data-reveal
+              style={delay(360)}
+              className="group flex aspect-square flex-col justify-end self-start bg-gold/10 p-5 transition-colors hover:bg-gold/20 md:p-7"
             >
-              All Services <ArrowRight size={14} />
+              <span className="font-display text-xl leading-tight sm:text-2xl lg:text-4xl">
+                See more in the gallery
+              </span>
+              <ArrowRight size={22} className="nudge mt-3 text-gold group-hover:translate-x-1" />
             </Link>
           </div>
         </div>
       </section>
 
-      {/* WHY US */}
-      <section className="section-orbit py-28 px-6 lg:px-10">
-        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
-          <div>
-            <SectionHeading
-              eyebrow="Why Sam's Cuts"
-              title={
-                <>
-                  The detail is what{" "}
-                  <span className="gradient-gold-text italic">sets us apart</span>
-                </>
-              }
-            />
-            <ul className="mt-10 space-y-5 premium-panel px-8 py-8">
-              {[
-                "Experienced barbers with a steady hand",
-                "Consistent results, visit after visit",
-                "Clean, modern shop in central Burnley",
-                "Obsessive attention to detail",
-                "Trusted by clients across Burnley",
-              ].map((p, i) => (
-                <li key={p} className="flex items-start gap-5 group">
-                  <span className="font-display text-gold text-sm mt-1 w-6">0{i + 1}</span>
-                  <span className="flex-1 border-b border-border pb-5 group-last:border-0 text-foreground">
-                    {p}
-                  </span>
-                </li>
+      {/* REVIEWS: one quote set large, two beside it */}
+      <section className="border-y border-gold/15 bg-card px-6 py-20 lg:px-10 lg:py-28">
+        <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-[1.3fr_0.7fr] lg:gap-20">
+          <figure data-reveal>
+            <div className="flex text-gold" aria-label="5 out of 5 stars">
+              {Array.from({ length: 5 }).map((_, index) => (
+                <Star key={index} size={22} fill="currentColor" strokeWidth={0} />
               ))}
-            </ul>
-            <div className="pole-badge mt-6 pl-10 pr-8 py-8">
-              <div className="text-[10px] uppercase tracking-[0.38em] text-gold">House View</div>
-              <p className="editorial-quote mt-5 font-display text-3xl leading-[1.12] text-foreground">
-                If it does not leave the chair looking sharp from every angle, it is not finished.
+            </div>
+            <blockquote className="mt-6 font-display text-4xl leading-[1.15] md:text-[3.4rem]">
+              &ldquo;{featured.text}&rdquo;
+            </blockquote>
+            <figcaption className="mt-6 text-muted-foreground">
+              {featured.name}, on Google
+            </figcaption>
+          </figure>
+
+          <div className="flex flex-col justify-between gap-12">
+            <div className="space-y-10">
+              {otherReviews.map((review, i) => (
+                <figure key={review.name} data-reveal style={delay((i + 1) * 120)}>
+                  <blockquote className="font-display text-2xl leading-snug">
+                    &ldquo;{review.text}&rdquo;
+                  </blockquote>
+                  <figcaption className="mt-3 text-sm text-muted-foreground">
+                    {review.name}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+            <div data-reveal style={delay(360)}>
+              <p className="text-muted-foreground">
+                Rated <span className="font-display text-2xl text-foreground">5.0</span> from 11
+                Google reviews.
               </p>
-            </div>
-          </div>
-          <div className="grid grid-cols-2 gap-4">
-            <div>
-              <HomeImageFrame
-                src={homeImages.detailOne.src}
-                alt={homeImages.detailOne.alt}
-                label="Fade Detail"
-                className="h-72 w-full"
-              />
-            </div>
-            <div className="mt-10">
-              <HomeImageFrame
-                src={homeImages.detailTwo.src}
-                alt={homeImages.detailTwo.alt}
-                label="Finished Cut"
-                className="h-72 w-full"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* REVIEWS */}
-      <section className="section-orbit overflow-hidden px-6 py-28 lg:px-10">
-        <div className="mx-auto max-w-7xl">
-          <div className="grid items-end gap-8 lg:grid-cols-[0.95fr_1.05fr]">
-            <SectionHeading
-              eyebrow="Google Reviews"
-              title={
-                <>
-                  Loved your cut? Help more people{" "}
-                  <span className="gradient-gold-text italic">find Sam's Cuts</span>
-                </>
-              }
-            >
-              Sam's Cuts is rated 5.0 on Google. If your trim, fade, or beard work came out sharp, a
-              quick review helps the next Burnley customer choose with confidence.
-            </SectionHeading>
-
-            <div className="premium-panel p-6 sm:p-8">
-              <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-                <div>
-                  <div className="flex flex-wrap items-center gap-3">
-                    <span className="text-2xl font-semibold tracking-tight text-foreground">
-                      Google
-                    </span>
-                    <span className="rounded-full border border-gold/30 bg-gold/10 px-3 py-1 text-[10px] uppercase tracking-[0.24em] text-gold">
-                      Excellent
-                    </span>
-                  </div>
-                  <div className="mt-4 flex flex-wrap items-center gap-3">
-                    <span className="font-display text-5xl leading-none text-foreground">5.0</span>
-                    <span className="flex text-gold" aria-label="5 star rating">
-                      {Array.from({ length: 5 }).map((_, index) => (
-                        <Star key={index} size={22} fill="currentColor" strokeWidth={1.4} />
-                      ))}
-                    </span>
-                    <span className="text-sm text-muted-foreground">11 Google reviews</span>
-                  </div>
-                </div>
-
-                <a
-                  href={googleMapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="transition inline-flex shrink-0 items-center justify-center gap-3 rounded-full bg-gold px-6 py-4 text-[10px] font-medium uppercase tracking-[0.22em] text-background shadow-gold hover:bg-gold-bright duration-200 hover:scale-[1.04] active:scale-[0.97]"
-                >
-                  Write A Google Review
-                  <ExternalLink size={14} />
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
-            {googleReviews.map((review) => (
-              <article
-                key={review.name}
-                className="premium-panel p-7 transition-transform duration-300 hover:-translate-y-1.5"
+              <a
+                href={reviewLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="lift mt-4 inline-flex min-h-12 items-center gap-2.5 rounded-full border border-gold px-6 text-[15px] font-medium text-gold hover:bg-gold hover:text-background"
               >
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex items-center gap-4">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-full border border-gold/30 bg-gold/12 font-display text-xl text-gold">
-                      {review.initial}
-                    </span>
-                    <div>
-                      <h3 className="font-display text-xl leading-tight text-foreground">
-                        {review.name}
-                      </h3>
-                      <p className="mt-1 text-xs text-muted-foreground">Google review</p>
-                    </div>
-                  </div>
-                  <MessageSquareText className="text-gold/70" size={22} strokeWidth={1.4} />
-                </div>
-
-                <div className="mt-6 flex text-gold" aria-hidden="true">
-                  {Array.from({ length: 5 }).map((_, index) => (
-                    <Star key={index} size={18} fill="currentColor" strokeWidth={1.3} />
-                  ))}
-                </div>
-                <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
-                  &ldquo;{review.text}&rdquo;
-                </p>
-              </article>
-            ))}
-          </div>
-
-          <div className="mt-8 grid gap-4 lg:grid-cols-[0.72fr_1.28fr]">
-            <div className="pole-badge pl-9 pr-7 py-7">
-              <div className="text-[10px] uppercase tracking-[0.36em] text-gold">Quick Ask</div>
-              <p className="mt-4 font-display text-3xl leading-[1.08] text-foreground">
-                Fresh cut?
-                <br />
-                Leave five stars.
-              </p>
-            </div>
-            <div className="premium-panel px-8 py-7">
-              <p className="text-base leading-relaxed text-muted-foreground">
-                Reviews only take a minute and make a real difference for a local Burnley barber.
-                Tap the button, find Sam's Cuts on Google, and share what you liked about your cut.
-              </p>
+                <Star size={16} />
+                Write a review
+              </a>
             </div>
           </div>
         </div>
       </section>
 
       {/* LOCATION */}
-      <section id="location" className="py-28 px-6 lg:px-10 bg-charcoal/30 grain">
-        <div className="max-w-7xl mx-auto">
-          <SectionHeading
-            eyebrow="Find Us"
-            title={
-              <>
-                Visit Our Barber Shop in <span className="gradient-gold-text italic">Burnley</span>
-              </>
-            }
-            align="center"
-          >
-            Conveniently located on Colne Road in Burnley, Sam's Cuts is your go-to destination for
-            professional barbering.
-          </SectionHeading>
-
-          <div className="grid lg:grid-cols-3 gap-6 mt-16">
-            <div className="premium-panel p-8">
-              <MapPin className="text-gold mb-4" size={24} />
-              <h3 className="font-display text-xl mb-2">Address</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                286 Colne Rd
-                <br />
-                Burnley
-                <br />
-                BB10 1DZ
-              </p>
-            </div>
-            <div className="premium-panel p-8">
-              <Scissors className="text-gold mb-4" size={24} />
-              <h3 className="font-display text-xl mb-2">Hours</h3>
-              <ul className="text-sm text-muted-foreground space-y-1.5">
-                <li className="flex justify-between">
-                  <span>Tue to Fri</span>
-                  <span>9 to 6</span>
-                </li>
-                <li className="flex justify-between">
-                  <span>Saturday</span>
-                  <span>9 to 5</span>
-                </li>
-                <li className="flex justify-between">
-                  <span>Sun &amp; Mon</span>
-                  <span className="text-gold/80">Closed</span>
-                </li>
-              </ul>
-            </div>
-            <div className="premium-panel p-8">
-              <Sparkles className="text-gold mb-4" size={24} />
-              <h3 className="font-display text-xl mb-2">Walk-Ins & Bookings</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                Walk in any time, or call ahead to pre-book over phone for an extra £5.
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-10 overflow-hidden border border-gold/20 bg-background shadow-soft">
-            <div className="relative min-h-[460px]">
-              <ConsentAwareMap />
-              <div className="absolute left-5 top-5 max-w-sm border border-gold/25 bg-background/94 px-6 py-5 shadow-soft md:left-8 md:top-8">
-                <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center border border-gold/35 bg-gold/10 text-gold">
-                    <MapPin size={18} />
-                  </span>
-                  <div>
-                    <div className="text-[10px] uppercase tracking-[0.34em] text-gold">Find Us</div>
-                    <div className="mt-1 font-display text-2xl leading-none text-foreground">
-                      Colne Road
-                    </div>
-                  </div>
-                </div>
-                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-                  Sam's Cuts, 286 Colne Rd, Burnley BB10 1DZ. Walk in, or call ahead to pre-book
-                  over phone for an extra £5.
-                </p>
-              </div>
-              <div className="absolute bottom-5 left-5 right-5 flex flex-wrap gap-3 md:bottom-8 md:left-8">
-                <a
-                  href={googleMapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 bg-gold px-5 py-3 text-[10px] font-medium uppercase tracking-[0.22em] text-background transition-colors hover:bg-gold-bright"
-                >
-                  Open Map
-                  <ArrowRight size={14} />
-                </a>
-                <a
-                  href="https://www.google.com/maps/dir/?api=1&destination=Sam%27s%20Cuts%2C%20286%20Colne%20Rd%2C%20Burnley%20BB10%201DZ"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 border border-gold/80 bg-background/90 px-5 py-3 text-[10px] uppercase tracking-[0.22em] text-gold transition-colors hover:bg-gold hover:text-background"
-                >
-                  Directions
-                  <MapPin size={14} />
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-8 grid gap-4 lg:grid-cols-[1.3fr_0.7fr]">
-            <div className="premium-panel px-8 py-8">
-              <div className="text-[10px] uppercase tracking-[0.36em] text-gold">
-                Before You Arrive
-              </div>
-              <div className="mt-5 grid gap-6 md:grid-cols-3">
-                {[
-                  {
-                    k: "01",
-                    t: "Walk in",
-                    d: "Drop by during opening hours for the next available chair.",
-                  },
-                  {
-                    k: "02",
-                    t: "Call ahead",
-                    d: "Use the phone line if you want to check the wait or pre-book. Phone pre-bookings add £5.",
-                  },
-                  {
-                    k: "03",
-                    t: "Get sorted",
-                    d: "Clear service, sharp finish, no overcomplication.",
-                  },
-                ].map((item) => (
-                  <div key={item.k}>
-                    <div className="font-display text-3xl text-gold">{item.k}</div>
-                    <div className="mt-3 font-display text-xl text-foreground">{item.t}</div>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.d}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div className="premium-panel px-8 py-8">
-              <div className="text-[10px] uppercase tracking-[0.36em] text-gold">Call</div>
+      <section id="location" className="px-6 py-20 lg:px-10 lg:py-28">
+        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <div data-reveal>
+            <SectionHeading title="286 Colne Rd, Burnley" />
+            <p className="mt-1 text-muted-foreground">BB10 1DZ. No appointment needed.</p>
+            <HoursTable className="mt-10" />
+            <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-4">
+              <a
+                href={directionsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="lift inline-flex min-h-12 items-center gap-2.5 rounded-full bg-gold px-7 text-[15px] font-medium text-background hover:bg-gold-bright"
+              >
+                <MapPin size={17} />
+                Get directions
+              </a>
               <a
                 href="tel:+447413536353"
-                className="mt-5 block font-display text-4xl leading-none text-foreground hover:text-gold transition-colors"
+                className="text-[15px] font-medium underline decoration-gold decoration-2 underline-offset-[6px] hover:text-gold"
               >
                 07413 536353
               </a>
-              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-                Walk-ins are welcome. Phone pre-bookings are available with an extra £5 charge.
-              </p>
             </div>
+          </div>
+
+          <div
+            data-reveal
+            style={delay(120)}
+            className="relative min-h-[420px] overflow-hidden border border-gold/20 bg-background shadow-soft"
+          >
+            <ConsentAwareMap />
           </div>
         </div>
       </section>
@@ -787,44 +378,9 @@ function ConsentAwareMap() {
         loading="lazy"
         allowFullScreen
         referrerPolicy="no-referrer-when-downgrade"
-        className="absolute inset-0 h-full w-full pointer-events-none"
-        style={{ border: 0, filter: "saturate(0.85) contrast(1.08) brightness(0.88)" }}
+        className="absolute inset-0 h-full w-full"
+        style={{ border: 0 }}
       />
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,var(--background)_0%,color-mix(in_oklab,var(--background)_75%,transparent)_28%,transparent_62%),linear-gradient(0deg,var(--background)_0%,transparent_34%)]" />
     </>
-  );
-}
-
-function HomeImageFrame({
-  src,
-  alt,
-  label,
-  className,
-}: {
-  src: string;
-  alt: string;
-  label: string;
-  className?: string;
-}) {
-  return (
-    <figure
-      className={[
-        "luxury-ring photo-depth relative overflow-hidden border border-border bg-card shadow-soft",
-        className ?? "",
-      ].join(" ")}
-    >
-      <img
-        src={src}
-        alt={alt}
-        loading="lazy"
-        className="absolute inset-0 h-full w-full object-cover"
-      />
-      <div className="absolute inset-0 bg-gradient-to-t from-background/55 via-transparent to-transparent" />
-      <figcaption className="absolute bottom-5 left-5">
-        <span className="bg-background/80 px-4 py-2 text-[10px] uppercase tracking-[0.32em] text-gold backdrop-blur">
-          {label}
-        </span>
-      </figcaption>
-    </figure>
   );
 }

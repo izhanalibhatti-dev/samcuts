@@ -4,11 +4,11 @@ import { Layout } from "@/components/Layout";
 export const Route = createFileRoute("/privacy-policy")({
   head: () => ({
     meta: [
-      { title: "Privacy Policy | Sam's Cuts Burnley" },
+      { title: "Privacy policy | Sam's Cuts Burnley" },
       {
         name: "description",
         content:
-          "Privacy Policy for Sam's Cuts Burnley, covering contact details, enquiries, analytics data, retention, sharing, lawful basis, and UK GDPR rights.",
+          "Privacy policy for Sam's Cuts Burnley, covering contact details, enquiries, analytics data, retention, sharing, lawful basis, and UK GDPR rights.",
       },
     ],
   }),
@@ -22,11 +22,9 @@ function PrivacyPolicyPage() {
         <div className="mx-auto max-w-4xl">
           <div className="mb-6 flex items-center gap-4">
             <span className="h-px w-12 bg-gold" />
-            <span className="text-[10px] uppercase tracking-[0.4em] text-gold">Privacy Policy</span>
+            <span className="text-sm text-gold">Privacy policy</span>
           </div>
-          <h1 className="font-display text-5xl leading-tight md:text-7xl">
-            Privacy <span className="gradient-gold-text italic">Policy</span>
-          </h1>
+          <h1 className="font-display text-5xl leading-tight md:text-7xl">Privacy Policy</h1>
 
           <div className="policy-content premium-panel mt-10 p-7 md:p-10">
             <p>Last updated: 29 August 2026</p>
@@ -59,7 +57,7 @@ function PrivacyPolicyPage() {
             </p>
             <p>
               Optional analytics cookies are only used with your consent. You can withdraw that
-              consent at any time from the <Link to="/cookie-settings">Cookie Settings</Link> page.
+              consent at any time from the <Link to="/cookie-settings">Cookie settings</Link> page.
             </p>
 
             <h2>Retention</h2>
@@ -93,7 +91,7 @@ function PrivacyPolicyPage() {
 
             <h2>Cookies</h2>
             <p>
-              Read the <Link to="/cookie-policy">Cookie Policy</Link> for details of essential and
+              Read the <Link to="/cookie-policy">Cookie policy</Link> for details of essential and
               analytics cookies, including how to change your choice.
             </p>
           </div>

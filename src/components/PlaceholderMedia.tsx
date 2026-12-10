@@ -18,9 +18,7 @@ export function PlaceholderMedia({ title, note, className }: PlaceholderMediaPro
         <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-full border border-gold/30 bg-background/70">
           <Camera className="text-gold/70" size={30} strokeWidth={1.2} />
         </div>
-        <div className="text-[10px] uppercase tracking-[0.4em] text-gold/80">
-          Reserved For Real Photography
-        </div>
+        <div className="text-sm text-gold/80">Reserved For Real Photography</div>
         <div className="mt-4 font-display text-2xl md:text-3xl text-foreground">{title}</div>
         <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">{note}</p>
       </div>

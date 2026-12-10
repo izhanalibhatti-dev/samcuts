@@ -24,15 +24,13 @@ export function Header() {
           <img
             src={logo}
             alt="Sam's Cuts barber shop logo Burnley"
-            className="h-9 w-auto object-contain shrink-0 lg:h-10 transition-transform hover:scale-105 duration-200"
+            className="h-12 w-auto object-contain shrink-0 sm:h-9 lg:h-10 transition-transform hover:scale-105 duration-200"
           />
           <span className="hidden leading-none sm:block">
             <span className="block whitespace-nowrap font-display text-2xl leading-[0.9] text-foreground lg:text-3xl">
               Sam&apos;s Cuts
             </span>
-            <span className="mt-2 block whitespace-nowrap text-[8px] font-medium uppercase tracking-[0.34em] text-gold lg:text-[9px] lg:tracking-[0.45em]">
-              Burnley Barber
-            </span>
+            <span className="mt-2 block whitespace-nowrap text-xs text-gold">Burnley Barber</span>
           </span>
         </Link>
 
@@ -45,15 +43,15 @@ export function Header() {
                 <Link
                   to={l.to}
                   className={cn(
-                    "group relative text-sm uppercase tracking-[0.2em] transition-colors",
+                    "group relative text-[15px] transition-colors",
                     isActive ? "text-gold" : "text-muted-foreground hover:text-gold",
                   )}
                 >
                   {l.label}
                   <span
                     className={cn(
-                      "absolute -bottom-1 left-0 h-px bg-gold transition-all duration-500",
-                      isActive ? "w-full" : "w-0 group-hover:w-full",
+                      "absolute -bottom-1 left-0 h-px w-full origin-left bg-gold transition-transform duration-500",
+                      isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100",
                     )}
                   />
                 </Link>
@@ -67,9 +65,9 @@ export function Header() {
 
           <a
             href="tel:+447413536353"
-            className="transition hidden shrink-0 whitespace-nowrap md:inline-flex items-center gap-2 rounded-full border border-gold/80 bg-gold/6 px-5 py-3 text-xs uppercase tracking-[0.22em] text-gold hover:bg-gold hover:text-background duration-200 hover:scale-[1.04] active:scale-[0.97]"
+            className="transition hidden shrink-0 whitespace-nowrap md:inline-flex items-center gap-2 rounded-full border border-gold/80 bg-gold/6 px-5 py-3 text-sm text-gold hover:bg-gold hover:text-background duration-200 hover:scale-[1.04] active:scale-[0.97]"
           >
-            <Phone size={14} /> Call To Book
+            <Phone size={14} /> Call to book
           </a>
 
           <button
@@ -95,7 +93,7 @@ export function Header() {
                     to={l.to}
                     onClick={() => setOpen(false)}
                     className={cn(
-                      "text-sm uppercase tracking-[0.18em]",
+                      "text-sm",
                       isActive ? "text-gold" : "text-muted-foreground hover:text-gold",
                     )}
                   >
@@ -105,9 +103,9 @@ export function Header() {
               })}
               <a
                 href="tel:+447413536353"
-                className="inline-flex w-fit items-center gap-2 px-5 py-2.5 border border-gold text-gold text-xs uppercase tracking-[0.2em]"
+                className="inline-flex w-fit items-center gap-2 rounded-full px-5 py-2.5 border border-gold text-gold text-sm"
               >
-                <Phone size={14} /> Call To Book
+                <Phone size={14} /> Call to book
               </a>
             </nav>
           </div>

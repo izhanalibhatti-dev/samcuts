@@ -1,10 +1,11 @@
+import type { CSSProperties } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Layout } from "@/components/Layout";
-import hairImage8721 from "../../Hair Images/IMG_8721.jpg";
-import hairImage8722 from "../../Hair Images/IMG_8722.jpg";
-import hairImage8723 from "../../Hair Images/IMG_8723.jpg";
-import hairImage8724 from "../../Hair Images/IMG_8724.jpg";
-import hairImage8725 from "../../Hair Images/IMG_8725.jpg";
+import hairImage8721 from "../../Hair Images/IMG_8721.webp";
+import hairImage8722 from "../../Hair Images/IMG_8722.webp";
+import hairImage8723 from "../../Hair Images/IMG_8723.webp";
+import hairImage8724 from "../../Hair Images/IMG_8724.webp";
+import hairImage8725 from "../../Hair Images/IMG_8725.webp";
 
 export const Route = createFileRoute("/gallery")({
   head: () => ({
@@ -68,70 +69,36 @@ function GalleryPage() {
 
   return (
     <Layout>
-      <section className="section-orbit py-24 px-6 lg:px-10 grain">
+      <section className="py-20 px-6 lg:px-10 md:py-24">
         <div className="max-w-5xl mx-auto text-center">
-          <div className="flex items-center gap-3 mb-6 justify-center">
-            <span className="h-px w-10 bg-gold" />
-            <span className="text-xs uppercase tracking-[0.4em] text-gold">Our Work</span>
-            <span className="h-px w-10 bg-gold" />
-          </div>
           <h1 className="font-display text-5xl md:text-7xl leading-[0.95] mb-6">
-            <span className="gradient-gold-text italic">Real cuts.</span> Real clients.
+            <span className="swipe" style={{ "--d": "80ms" } as CSSProperties}>
+              <span className="swipe-text">Recent work</span>
+            </span>
           </h1>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto leading-relaxed">
-            A look at recent work from the chair. Fades, trims and beard work at our Burnley barber
-            shop.
+            Fades, trims and beard work from the chair at Sam&apos;s Cuts in Burnley.
           </p>
         </div>
       </section>
 
-      <section className="px-6 lg:px-10 pb-10">
-        <div className="mx-auto max-w-7xl grid gap-4 lg:grid-cols-[0.9fr_1.45fr_0.7fr]">
-          <div className="pole-badge pl-9 pr-6 py-6">
-            <div className="text-[10px] uppercase tracking-[0.36em] text-gold">Gallery Mood</div>
-            <p className="mt-4 font-display text-3xl leading-[1.08] text-foreground">
-              Real cuts.
-              <br />
-              Real finish.
-            </p>
-          </div>
-          <div className="premium-panel px-8 py-6">
-            <div className="text-[10px] uppercase tracking-[0.36em] text-gold">
-              What Belongs Here
-            </div>
-            <p className="mt-4 text-base md:text-lg leading-relaxed text-muted-foreground max-w-3xl">
-              Use clear, confident photos from the chair. Focus on shape, fade blends, beard lines,
-              and the final finish rather than random room shots.
-            </p>
-          </div>
-          <div className="premium-panel px-8 py-6">
-            <div className="text-[10px] uppercase tracking-[0.36em] text-gold">Best Shots</div>
-            <div className="mt-4 space-y-2 text-sm text-muted-foreground">
-              <div>Side profile fades</div>
-              <div>Beard line detail</div>
-              <div>Before/after pairs</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section-orbit pb-28 px-6 lg:px-10">
+      <section className="pb-24 px-6 lg:px-10">
         <div className="mx-auto max-w-7xl">
-          <figure className="photo-depth group relative mb-6 min-h-[560px] overflow-hidden border border-gold/20 bg-card shadow-soft">
+          <figure
+            data-reveal
+            className="photo-depth group relative mb-6 min-h-[560px] overflow-hidden border border-gold/20 bg-card shadow-soft"
+          >
             <img
               src={featuredImage.src}
               alt={featuredImage.alt}
-              className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.035]"
+              className="reveal-zoom absolute inset-0 h-full w-full object-cover"
               loading="eager"
               fetchPriority="high"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-background/82 via-background/35 to-transparent" />
+            <div className="absolute inset-0 hidden bg-gradient-to-r from-background/82 via-background/35 to-transparent md:block" />
             <div className="absolute inset-0 bg-gradient-to-t from-background/75 via-transparent to-transparent" />
             <figcaption className="absolute bottom-0 left-0 max-w-2xl p-7 md:p-10">
-              <div className="text-[10px] uppercase tracking-[0.38em] text-gold">
-                {featuredImage.label}
-              </div>
-              <h2 className="mt-4 font-display text-4xl leading-[1.02] text-foreground md:text-6xl">
+              <h2 className=" font-display text-4xl leading-[1.02] text-foreground md:text-6xl">
                 Real work from the chair.
               </h2>
               <p className="mt-5 max-w-lg text-base leading-relaxed text-muted-foreground md:text-lg">
@@ -144,34 +111,25 @@ function GalleryPage() {
             {supportingImages.map((image, i) => (
               <figure
                 key={image.src}
+                data-reveal
                 className="photo-depth group relative mb-6 break-inside-avoid overflow-hidden border border-border bg-card shadow-soft"
-                style={{ height: `${image.height}px` }}
+                style={{ height: `${image.height}px`, "--d": `${(i % 3) * 90}ms` } as CSSProperties}
               >
                 <img
                   src={image.src}
                   alt={image.alt}
                   loading="lazy"
-                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                  className="reveal-zoom absolute inset-0 h-full w-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent opacity-95" />
                 <figcaption className="absolute bottom-0 left-0 right-0 p-6">
-                  <span className="text-[10px] uppercase tracking-[0.34em] text-gold">
-                    {image.label}
-                  </span>
+                  <span className="font-display text-xl text-foreground">{image.label}</span>
                   <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">
                     {image.detail}
                   </p>
                 </figcaption>
-                <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-gold/70 via-transparent to-transparent" />
               </figure>
             ))}
-          </div>
-
-          <div className="footer-panel mx-auto mt-12 max-w-3xl p-8 text-center">
-            <p className="text-sm leading-relaxed text-muted-foreground">
-              Every photo here is real work from Sam's Cuts in Burnley. As new cuts are
-              photographed, this gallery can grow without changing the page structure.
-            </p>
           </div>
         </div>
       </section>

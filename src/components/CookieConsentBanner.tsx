@@ -36,17 +36,17 @@ export function CookieConsentBanner() {
             <ShieldCheck size={18} />
           </span>
           <div>
-            <h2 className="font-display text-2xl leading-tight text-foreground">Cookie Choices</h2>
+            <h2 className="font-display text-2xl leading-tight text-foreground">Cookie choices</h2>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
               We use essential storage to remember your choices. Google Analytics and the embedded
               Google Map only load if you accept analytics cookies.
             </p>
             <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-xs">
               <Link to="/cookie-policy" className="text-gold underline-offset-4 hover:underline">
-                Cookie Policy
+                Cookie policy
               </Link>
               <Link to="/privacy-policy" className="text-gold underline-offset-4 hover:underline">
-                Privacy Policy
+                Privacy policy
               </Link>
             </div>
           </div>
@@ -56,20 +56,20 @@ export function CookieConsentBanner() {
           <button
             type="button"
             onClick={() => setCookieConsent("rejected")}
-            className="inline-flex items-center justify-center rounded-full border border-foreground/20 bg-foreground px-5 py-3 text-[11px] font-medium uppercase tracking-[0.18em] text-background shadow-soft transition-colors hover:bg-foreground/88"
+            className="inline-flex items-center justify-center rounded-full border border-foreground/20 bg-foreground px-5 py-3 text-sm font-medium text-background shadow-soft transition-colors hover:bg-foreground/88"
           >
-            Reject Analytics
+            Reject analytics
           </button>
           <button
             type="button"
             onClick={() => setCookieConsent("accepted")}
-            className="inline-flex items-center justify-center rounded-full bg-gold px-5 py-3 text-[11px] font-medium uppercase tracking-[0.18em] text-background shadow-gold transition-colors hover:bg-gold-bright"
+            className="inline-flex items-center justify-center rounded-full bg-gold px-5 py-3 text-sm font-medium text-background shadow-gold transition-colors hover:bg-gold-bright"
           >
-            Accept Analytics
+            Accept analytics
           </button>
           <Link
             to="/cookie-settings"
-            className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-background/70 px-5 py-3 text-[11px] font-medium uppercase tracking-[0.18em] text-foreground transition-colors hover:border-gold hover:text-gold"
+            className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-background/70 px-5 py-3 text-sm font-medium text-foreground transition-colors hover:border-gold hover:text-gold"
           >
             <Settings2 size={14} />
             Settings
