@@ -72,8 +72,8 @@ function AboutPage() {
       <section className="py-20 px-6 lg:px-10 md:py-24">
         <div className="max-w-5xl mx-auto text-center">
           <h1 className="font-display text-5xl md:text-7xl leading-[0.95] mb-6">
-            <span className="swipe" style={{ "--d": "80ms" } as CSSProperties}>
-              <span className="swipe-text">About Sam&apos;s Cuts</span>
+            <span className="title-line" style={{ "--d": "80ms" } as CSSProperties}>
+              <span className="title-line-text">About Sam&apos;s Cuts</span>
             </span>
           </h1>
         </div>

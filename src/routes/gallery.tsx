@@ -72,8 +72,8 @@ function GalleryPage() {
       <section className="py-20 px-6 lg:px-10 md:py-24">
         <div className="max-w-5xl mx-auto text-center">
           <h1 className="font-display text-5xl md:text-7xl leading-[0.95] mb-6">
-            <span className="swipe" style={{ "--d": "80ms" } as CSSProperties}>
-              <span className="swipe-text">Recent work</span>
+            <span className="title-line" style={{ "--d": "80ms" } as CSSProperties}>
+              <span className="title-line-text">Recent work</span>
             </span>
           </h1>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto leading-relaxed">

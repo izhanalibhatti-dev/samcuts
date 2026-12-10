@@ -503,7 +503,6 @@
 /* ------------------------------------------------------------------ */
 :root {
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --ease-snap: cubic-bezier(0.7, 0, 0.2, 1);
 }
 
 @layer base {
@@ -534,51 +533,29 @@ main {
   }
 }
 
-/* Headline swipe: a gold bar wipes across each line and leaves the words.
-   Only the bar's scale and the text's opacity change. */
-.swipe {
-  position: relative;
+/* Title rise: each line of a title slides up from behind its own edge
+   and fades in, one line after another. Only transform and opacity move.
+   The small padding keeps descenders and italics from being clipped. */
+.title-line {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0.04em 0.06em 0.14em;
+  margin: -0.04em -0.06em -0.14em;
+  vertical-align: top;
+}
+.title-line > .title-line-text {
   display: inline-block;
 }
-.swipe > .swipe-text {
-  display: inline-block;
-}
-.motion-ok .swipe > .swipe-text {
+.motion-ok .title-line > .title-line-text {
   opacity: 0;
-  animation: swipe-text 1ms linear forwards;
-  animation-delay: calc(var(--d, 0ms) + 430ms);
-}
-.motion-ok .swipe::after {
-  content: "";
-  position: absolute;
-  inset: 0.1em -0.04em 0.04em;
-  background: var(--gold);
-  transform: scaleX(0);
-  transform-origin: left;
-  animation: swipe-bar 860ms var(--ease-snap) forwards;
+  transform: translateY(105%);
+  animation: title-rise 900ms var(--ease-out) forwards;
   animation-delay: var(--d, 0ms);
 }
-@keyframes swipe-text {
+@keyframes title-rise {
   to {
     opacity: 1;
-  }
-}
-@keyframes swipe-bar {
-  0% {
-    transform: scaleX(0);
-    transform-origin: left;
-  }
-  50% {
-    transform: scaleX(1);
-    transform-origin: left;
-  }
-  50.01% {
-    transform: scaleX(1);
-    transform-origin: right;
-  }
-  100% {
-    transform: scaleX(0);
-    transform-origin: right;
+    transform: none;
   }
 }
 

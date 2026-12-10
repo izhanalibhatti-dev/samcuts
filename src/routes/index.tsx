@@ -115,16 +115,16 @@ function HomePage() {
       <section className="mx-auto grid max-w-7xl items-center gap-12 px-6 pb-20 pt-12 md:pt-16 lg:min-h-[calc(100svh-5rem)] lg:grid-cols-[0.95fr_1.05fr] lg:gap-16 lg:px-10 lg:py-16">
         <div>
           <h1 className="font-display text-6xl leading-[0.98] md:text-7xl lg:text-[4.9rem]">
-            <span className="swipe" style={delay(100)}>
-              <span className="swipe-text">Sharp fades,</span>
+            <span className="title-line" style={delay(100)}>
+              <span className="title-line-text">Sharp fades,</span>
             </span>
             <br />
-            <span className="swipe" style={delay(260)}>
-              <span className="swipe-text">clean beards,</span>
+            <span className="title-line" style={delay(260)}>
+              <span className="title-line-text">clean beards,</span>
             </span>
             <br />
-            <span className="swipe" style={delay(420)}>
-              <span className="swipe-text">on Colne Road.</span>
+            <span className="title-line" style={delay(420)}>
+              <span className="title-line-text">on Colne Road.</span>
             </span>
           </h1>
 
