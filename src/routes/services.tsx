@@ -6,17 +6,17 @@ import { PriceBoard } from "@/components/PriceBoard";
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
-      { title: "Barber Services in Burnley | Skin Fades, Haircuts & Beard Trims, Sam's Cuts" },
+      { title: "Prices at Sam's Cuts, Barber in Burnley" },
       {
         name: "description",
         content:
-          "Skin fades, normal fades, beard work, shaves, colouring, threading and facials in Burnley. Sharp, consistent barber services at Sam's Cuts on Colne Rd.",
+          "Normal fade £9, skin fade £10, beard or shave £10, plus colouring, threading and facials. Prices at Sam's Cuts on Colne Road, Burnley.",
       },
-      { property: "og:title", content: "Barber Services in Burnley, Sam's Cuts" },
+      { property: "og:title", content: "Prices at Sam's Cuts, Burnley" },
       {
         property: "og:description",
         content:
-          "Skin fades, normal fades, beard work, shaves, colouring, threading and facials. Premium barber services in Burnley.",
+          "Fades from £9, beard trims and shaves £10, plus colouring, threading and facials.",
       },
     ],
   }),

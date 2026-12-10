@@ -7,17 +7,16 @@ import hairImage8725 from "../../Hair Images/IMG_8725.webp";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About Sam's Cuts | Trusted Barber in Burnley" },
+      { title: "About Sam's Cuts, Barber in Burnley" },
       {
         name: "description",
         content:
-          "Meet Sam's Cuts, a trusted barber in Burnley known for sharp men's haircuts, skin fades and beard trims. Built on quality, consistency and detail.",
+          "Sam's Cuts is a barber on Colne Road, Burnley, cutting fades, skin fades and beards for local regulars and walk-ins.",
       },
-      { property: "og:title", content: "About Sam's Cuts, Trusted Barber in Burnley" },
+      { property: "og:title", content: "About Sam's Cuts, Barber in Burnley" },
       {
         property: "og:description",
-        content:
-          "A premium barber shop in Burnley delivering precision haircuts, skin fades and grooming.",
+        content: "A barber on Colne Road, Burnley, for fades, skin fades and beards.",
       },
     ],
   }),

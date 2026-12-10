@@ -5,7 +5,7 @@ import { Layout } from "@/components/Layout";
 export const Route = createFileRoute("/cookie-policy")({
   head: () => ({
     meta: [
-      { title: "Cookie policy | Sam's Cuts Burnley" },
+      { title: "Cookie Policy for Sam's Cuts, Burnley" },
       {
         name: "description",
         content:

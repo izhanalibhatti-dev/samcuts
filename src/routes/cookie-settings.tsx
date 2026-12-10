@@ -12,7 +12,7 @@ import {
 export const Route = createFileRoute("/cookie-settings")({
   head: () => ({
     meta: [
-      { title: "Cookie settings | Sam's Cuts Burnley" },
+      { title: "Cookie Settings for Sam's Cuts, Burnley" },
       {
         name: "description",
         content:

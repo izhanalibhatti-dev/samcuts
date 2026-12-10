@@ -6,11 +6,11 @@ import { HoursTable } from "@/components/HoursTable";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact Sam's Cuts | Barber in Burnley, Walk in today" },
+      { title: "Contact Sam's Cuts, Barber in Burnley" },
       {
         name: "description",
         content:
-          "Get in touch with Sam's Cuts, your local barber in Burnley. Walk-ins welcome and bookings taken over phone on 07413 536353.",
+          "Call 07413 536353 or walk in at 286 Colne Rd, Burnley BB10 1DZ. Open Tuesday to Saturday.",
       },
       { property: "og:title", content: "Contact Sam's Cuts, Barber in Burnley" },
       {

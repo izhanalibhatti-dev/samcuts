@@ -16,17 +16,17 @@ import hairImage8725 from "../../Hair Images/IMG_8725.webp";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Sam's Cuts | Best Barbers in Burnley | Men's Haircuts & Fades" },
+      { title: "Sam's Cuts, Barber in Burnley for Fades and Beard Trims" },
       {
         name: "description",
         content:
-          "Looking for the best barbers in Burnley? Sam's Cuts offers clean fades, sharp haircuts, beard work, walk-ins, and phone pre-bookings with a £5 charge.",
+          "Barber on Colne Road, Burnley. Fades from £9, skin fades, beard trims and shaves. Walk in Tuesday to Saturday or call 07413 536353 to book.",
       },
-      { property: "og:title", content: "Sam's Cuts | Best Barbers in Burnley" },
+      { property: "og:title", content: "Sam's Cuts, Barber in Burnley" },
       {
         property: "og:description",
         content:
-          "Premium men's haircuts, skin fades and beard trims in Burnley. Walk in or call to pre-book over phone for an extra £5.",
+          "Fades, skin fades and beard trims on Colne Road, Burnley. Walk in, or call to book a set time.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://samcutsburnley.uk/" },

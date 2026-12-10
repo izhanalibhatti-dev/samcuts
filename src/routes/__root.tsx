@@ -46,11 +46,11 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Sam's Cuts | Best Barbers in Burnley | Men's Haircuts & Fades" },
+      { title: "Sam's Cuts, Barber in Burnley for Fades and Beard Trims" },
       {
         name: "description",
         content:
-          "Looking for the best barbers in Burnley? Sam's Cuts offers clean fades, sharp haircuts, beard work, shaves and grooming. Walk in today.",
+          "Barber on Colne Road, Burnley. Fades from £9, skin fades, beard trims and shaves. Walk in Tuesday to Saturday or call 07413 536353 to book.",
       },
       { name: "author", content: "Sam's Cuts Burnley" },
       { property: "og:type", content: "website" },

@@ -4,7 +4,7 @@ import { Layout } from "@/components/Layout";
 export const Route = createFileRoute("/privacy-policy")({
   head: () => ({
     meta: [
-      { title: "Privacy policy | Sam's Cuts Burnley" },
+      { title: "Privacy Policy for Sam's Cuts, Burnley" },
       {
         name: "description",
         content:

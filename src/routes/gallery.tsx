@@ -10,11 +10,11 @@ import hairImage8725 from "../../Hair Images/IMG_8725.webp";
 export const Route = createFileRoute("/gallery")({
   head: () => ({
     meta: [
-      { title: "Our Work | Skin Fades & Haircuts Gallery, Sam's Cuts Burnley" },
+      { title: "Haircut Photos from Sam's Cuts, Burnley" },
       {
         name: "description",
         content:
-          "See our recent work. Men's fade haircuts, skin fades and beard trims from Sam's Cuts barber in Burnley.",
+          "Photos of recent fades, skin fades and beard trims cut at Sam's Cuts on Colne Road, Burnley.",
       },
       { property: "og:title", content: "Gallery, Sam's Cuts Burnley" },
       {
